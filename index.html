@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Recorder - Simple screen recorder">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta id="theme-color" name="theme-color" content="#232136">
+
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <link rel="stylesheet" href="js/main.css">
+  <title>Recorder</title>
+</head>
+
+<body>
+
+  <div class="main-card">
+    <div>
+      <h1>Recorder</h1>
+      <div class="subtitle">Simple screen recorder for Linux</div>
+    </div>
+
+    <div id="DivControls" class="sticky-controls">
+      <button class="btn" id="startRecButton" onclick="StartRec()">Record</button>
+      <button class="btn" id="stopRecButton" onclick="StopRec()" disabled>Stop</button>
+      <button class="btn" id="outputButton" onclick="OpenOutputDir()"
+        style="background-color: #c4a7e7; color: #e0def4;">Output</button>
+    </div>
+
+    <div id="DivSetQlt" class="settings-grid">
+      <div class="setting-item filename-box">
+        <label style="width: 80px;">Filename</label>
+        <input type="text" id="TxtFileName" placeholder="Filename" />
+        <span style="font-size: 14px; color: #e0def4;">.mkv</span>
+      </div>
+
+      <div class="setting-item">
+        <label>Record Quality</label>
+        <div style="display: flex; gap: 5px;">
+          <input type="number" id="InpFPS" placeholder="FPS" min="1" max="120" oninput="UpdateQualitySettings()" />
+          <input type="number" id="InpMbps" placeholder="Mbps" min="0.1" step="0.1" oninput="UpdateQualitySettings()" />
+        </div>
+
+        <label style="margin-top: 10px;">Audio Source</label>
+        <select id="SlctAudio" onchange="UpdateQualitySettings()">
+          <option value="none">No Audio</option>
+          <option value="browser">Browser Tab</option>
+          <option value="system">System (High Quality)</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label>Compression & Trim</label>
+        <select id="SlctEnc" onchange="SelectEncChanged()">
+          <option value="c">Raw (Fastest)</option>
+          <option value="low">Low (Quality)</option>
+          <option value="mid">Mid (Balanced)</option>
+          <option value="high">High (Smallest)</option>
+        </select>
+        <div style="display: flex; gap: 5px; margin-top: 5px;">
+          <input type="number" id="InpTrimStart" placeholder="Start (s)" min="0" step="0.1" style="font-size: 11px;" />
+          <input type="number" id="InpTrimEnd" placeholder="End (s)" min="0" step="0.1" style="font-size: 11px;" />
+        </div>
+        <button class="btn" id="compressBtn" onclick="CompressExisting()"
+          style="width: 100%; margin-top: 5px; font-size: 12px; padding: 5px; background-color: #c4a7e7; color: #e0def4;">Process
+          Existing</button>
+      </div>
+
+      <div id="LblQlty" style="grid-column: span 2; margin-top: -10px;">Auto quality</div>
+      <div id="LblEnc" style="grid-column: span 2; margin-top: -10px;">Detecting browser encoding...</div>
+    </div>
+
+    <div id="errorMsg"></div>
+  </div>
+
+  <script src="js/adapter-latest.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>
