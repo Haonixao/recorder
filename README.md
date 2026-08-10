@@ -1,4 +1,4 @@
-# Recorder
+# ![ico](./ico.png) Recorder 
 
 Simple, fast screen recorder for Linux with a modern web interface.
 
