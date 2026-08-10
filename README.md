@@ -43,9 +43,15 @@ go build -o recorder
 After starting, visit `http://localhost:49542` to start recording.
 Final videos are saved to `~/Videos/Recorder/` by default.
 
+For more startup options, run:
+
+```bash
+go run ./ --help
+```
+
 ## Usage Tips
 
-* **Quality Note**: When using **Auto quality** (both FPS and Mbps fields are empty), the recording quality might be lower than expected as the browser chooses defaults. For pixel-perfect quality (identical to your screen), manually set **Mbps** to a higher value (e.g., **20 Mbps**).
+* **Quality Note**: When using **Auto quality** (both FPS and Mbps fields are empty), the recording quality might be lower than expected as the browser chooses defaults. For pixel-perfect quality (identical to your screen), manually set **Mbps** to a higher value (e.g., **20 Mbps** ).
 
 ### Delayed Compression & Trimming
 
